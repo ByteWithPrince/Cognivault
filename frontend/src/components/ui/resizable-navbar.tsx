@@ -1,0 +1,236 @@
+"use client";
+import { cn } from "../../lib/utils";
+import { IconMenu2, IconX } from "@tabler/icons-react";
+import React from "react";
+
+interface NavbarProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+interface NavBodyProps {
+  children: React.ReactNode;
+  className?: string;
+  visible?: boolean;
+}
+
+interface NavItemsProps {
+  items: {
+    name: string;
+    link: string;
+  }[];
+  className?: string;
+  onItemClick?: () => void;
+}
+
+interface MobileNavProps {
+  children: React.ReactNode;
+  className?: string;
+  visible?: boolean;
+}
+
+interface MobileNavHeaderProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+interface MobileNavMenuProps {
+  children: React.ReactNode;
+  className?: string;
+  isOpen: boolean;
+  onClose?: () => void;
+}
+
+export const Navbar = ({ children, className }: NavbarProps) => {
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-4 z-50 w-full px-4 flex justify-center pointer-events-none",
+        className,
+      )}
+    >
+      <div className="w-full max-w-5xl pointer-events-auto">
+        {children}
+      </div>
+    </header>
+  );
+};
+
+export const NavBody = ({ children, className }: NavBodyProps) => {
+  return (
+    <div
+      className={cn(
+        "hidden lg:flex items-center justify-between h-14 w-full rounded-full px-6 select-none transition-all duration-200 overflow-hidden",
+        "bg-black border border-neutral-800 shadow-2xl text-white",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
+  return (
+    <nav
+      className={cn(
+        "flex items-center justify-center gap-1 text-sm font-medium whitespace-nowrap",
+        className,
+      )}
+    >
+      {items.map((item, idx) => (
+        <a
+          key={`link-${idx}`}
+          href={item.link}
+          onClick={onItemClick}
+          className="px-3.5 py-1.5 font-label text-xs font-semibold text-neutral-700 hover:text-black hover:bg-neutral-300/60 rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 active:scale-[0.98]"
+        >
+          {item.name}
+        </a>
+      ))}
+    </nav>
+  );
+};
+
+export const MobileNav = ({ children, className }: MobileNavProps) => {
+  return (
+    <div
+      className={cn(
+        "flex lg:hidden flex-col w-full rounded-3xl select-none overflow-hidden",
+        "bg-black border border-neutral-800 shadow-xl text-white",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+export const MobileNavHeader = ({
+  children,
+  className,
+}: MobileNavHeaderProps) => {
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-between h-14 px-5 w-full",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+export const MobileNavMenu = ({
+  children,
+  className,
+  isOpen,
+}: MobileNavMenuProps) => {
+  return (
+    <div
+      className={cn(
+        "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+        isOpen
+          ? "grid-rows-[1fr] opacity-100"
+          : "grid-rows-[0fr] opacity-0 pointer-events-none",
+      )}
+    >
+      <div className="overflow-hidden">
+        <div
+          className={cn(
+            "flex flex-col gap-3 px-5 pb-5 pt-2 border-t border-neutral-800 text-white",
+            className,
+          )}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const MobileNavToggle = ({
+  isOpen,
+  onClick,
+}: {
+  isOpen: boolean;
+  onClick: () => void;
+}) => {
+  return (
+    <button
+      onClick={onClick}
+      type="button"
+      className="p-1.5 cursor-pointer rounded-full hover:bg-white/10 transition-colors text-white"
+      aria-label="Toggle navigation menu"
+    >
+      {isOpen ? (
+        <IconX className="text-white w-5 h-5" />
+      ) : (
+        <IconMenu2 className="text-white w-5 h-5" />
+      )}
+    </button>
+  );
+};
+
+export const NavbarLogo = ({
+  logoText = "Cognivault",
+  href = "#",
+  fontClass = "dancing-script",
+}: {
+  logoText?: string;
+  href?: string;
+  fontClass?: string;
+}) => {
+  return (
+    <a
+      href={href}
+      className="flex items-center py-1 text-white cursor-pointer shrink-0 select-none group"
+    >
+      <span className={`text-2xl sm:text-3xl font-bold tracking-wide text-white transition-opacity group-hover:opacity-90 ${fontClass}`}>
+        {logoText}
+      </span>
+    </a>
+  );
+};
+
+export const NavbarButton = ({
+  href,
+  as: Tag = "a",
+  children,
+  className,
+  variant = "primary",
+  ...props
+}: {
+  href?: string;
+  as?: React.ElementType;
+  children: React.ReactNode;
+  className?: string;
+  variant?: "primary" | "secondary" | "dark" | "gradient";
+} & (
+  | React.ComponentPropsWithoutRef<"a">
+  | React.ComponentPropsWithoutRef<"button">
+)) => {
+  const baseStyles =
+    "px-4 py-1.5 rounded-lg text-xs font-semibold font-label relative cursor-pointer transition-all duration-150 inline-flex items-center justify-center text-center whitespace-nowrap shrink-0 select-none active:scale-[0.98]";
+
+  const variantStyles = {
+    primary:
+      "bg-white text-black hover:bg-neutral-200 border border-white font-medium",
+    secondary:
+      "bg-transparent text-neutral-300 hover:text-white hover:bg-white/10 border border-transparent active:bg-white/15",
+    dark: "bg-neutral-900 text-white hover:bg-black",
+    gradient:
+      "bg-gradient-to-b from-blue-500 to-blue-700 text-white",
+  };
+
+  return (
+    <Tag
+      href={href || undefined}
+      className={cn(baseStyles, variantStyles[variant], className)}
+      {...props}
+    >
+      {children}
+    </Tag>
+  );
+};

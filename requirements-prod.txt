@@ -1,0 +1,49 @@
+# ==============================================================================
+# PRODUCTION REQUIREMENTS — Render & Production API
+# Excludes heavy local evaluation packages (ragas, deepeval, sentence-transformers, streamlit)
+# and unused GCP packages that cause dependency resolution conflicts.
+# ==============================================================================
+
+# --- CORE API ---
+fastapi==0.136.1
+uvicorn[standard]==0.46.0
+python-multipart>=0.0.20
+python-dotenv==1.2.2
+requests==2.33.1
+numpy==2.4.4
+pytz==2026.2
+
+# --- VECTOR DB & RETRIEVAL ---
+qdrant-client==1.19.0
+FlashRank==0.2.10
+
+# --- LANGCHAIN & AGENTIC ORCHESTRATION ---
+langchain==1.2.18
+langgraph==1.1.10
+langchain-google-genai==4.4.0
+langchain-groq==1.1.2
+langchain-community==0.4.1
+langchain-openai==1.2.1
+pydantic==2.13.4
+
+# --- GUARDRAILS ---
+# NeMo removed: downloads 91MB local model at runtime, causes OOM on Render free tier.
+# Guardrails now use cloud-backed ChatGroq semantic gate (zero local RAM overhead).
+
+# --- LLM GATEWAY ---
+portkey-ai==2.3.0
+
+# --- OBSERVABILITY ---
+langsmith==0.8.3
+logfire[fastapi,requests]==4.32.1
+loguru==0.7.3
+
+# --- INGESTION PARSERS ---
+python-pptx==1.0.2
+python-docx==1.2.0
+pypdf==6.11.0
+beautifulsoup4==4.14.3
+
+# --- DATABASE (NEON POSTGRES) ---
+psycopg2-binary>=2.9.9
+psycopg>=3.1.18
